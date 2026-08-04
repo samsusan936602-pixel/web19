@@ -1,0 +1,23 @@
+[Unit]
+Description=DANNY ARVEX Stripe payments API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dannyarvex
+Group=dannyarvex
+WorkingDirectory=/var/www/dannyarvex.com/current
+EnvironmentFile=/etc/dannyarvex/payments.env
+ExecStart=/usr/bin/node server/src/server.js
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/dannyarvex-payments
+
+[Install]
+WantedBy=multi-user.target
