@@ -19,7 +19,7 @@ Turn the existing static LensVault checkout into a real, USD-only embedded Strip
 - Shipping address: `shipping_address_collection.allowed_countries = ['US']`.
 - Tax: `automatic_tax.enabled = true`; Stripe uses the collected shipping address for tax calculation.
 - Shipping choices (matching the existing site policy):
-  - Standard: $6.99, free when pre-tax merchandise subtotal is at least $75.
+  - Standard: $6.99, free only when pre-tax merchandise subtotal is greater than $75.
   - Express: $14.99.
   - Overnight: $29.99.
 - The Session has a server-generated client reference ID, product/SKU metadata, and return URL at `https://dannyarvex.com/order-success.html?session_id={CHECKOUT_SESSION_ID}`.
