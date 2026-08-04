@@ -99,6 +99,7 @@ export function createApp({ stripe, config, catalogue, notifier, eventStore }) {
     if (error instanceof CheckoutValidationError) {
       return response.status(400).json({ message: error.message });
     }
+    console.error('Payment API error', { type: error.type, code: error.code, message: error.message });
     return response.status(500).json({ message: 'Unable to process request' });
   });
 
