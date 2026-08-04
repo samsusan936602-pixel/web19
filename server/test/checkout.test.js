@@ -17,6 +17,7 @@ test('createSession builds a US-only embedded USD Checkout Session with automati
 
   assert.equal(session.mode, 'payment');
   assert.equal(session.ui_mode, 'embedded');
+  assert.deepEqual(session.payment_method_types, ['card']);
   assert.equal(session.automatic_tax.enabled, true);
   assert.deepEqual(session.shipping_address_collection.allowed_countries, ['US']);
   assert.equal(session.line_items[0].price_data.currency, 'usd');

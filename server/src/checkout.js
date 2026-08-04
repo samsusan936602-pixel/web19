@@ -8,6 +8,7 @@ export async function createSession(stripe, config, items) {
   return stripe.checkout.sessions.create({
     mode: 'payment',
     ui_mode: 'embedded',
+    payment_method_types: ['card'],
     client_reference_id: randomUUID(),
     automatic_tax: { enabled: true },
     billing_address_collection: 'required',
