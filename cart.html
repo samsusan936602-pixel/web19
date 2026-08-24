@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — LensVault</title>
+  <meta name="description" content="Your shopping cart.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div class="cart-page">
+    <div class="container">
+      <h1 class="reveal" style="font-size:var(--fs-h1);margin-bottom:var(--space-2xl);">Shopping Cart</h1>
+      <div class="cart-layout">
+        <div id="cartListContainer"></div>
+        <div class="cart-summary-box" id="cartSummaryBox">
+          <h3 style="font-family:var(--font-heading);font-size:var(--fs-h3);margin-bottom:var(--space-lg);">Order Summary</h3>
+          <div class="coupon-input">
+            <input type="text" id="couponCode" placeholder="Coupon code">
+            <button class="btn btn-secondary btn-sm" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div class="cart-summary">
+            <div class="cart-summary-row"><span>Subtotal</span><span id="summarySubtotal">$0.00</span></div>
+            <div class="cart-summary-row" id="discountRow" style="display:none;"><span>Discount</span><span id="summaryDiscount">-$0.00</span></div>
+            <div class="cart-summary-row"><span>Shipping</span><span id="summaryShipping">Free</span></div>
+            <div class="cart-summary-row"><span>Tax (2.9%)</span><span id="summaryTax">$0.00</span></div>
+            <div class="cart-summary-row total"><span>Total</span><span id="summaryTotal" class="price">$0.00</span></div>
+          </div>
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg magnetic-btn" style="margin-top:var(--space-lg);">Proceed to Checkout</a>
+          <a href="shop.html" class="btn btn-ghost btn-block" style="margin-top:var(--space-sm);">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/animation.js"></script>
+  <script src="js/api/endpoints.js"></script>
+  <script src="js/api/client.js"></script>
+  <script src="js/api/mock.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/footer.js"></script>
+  <script src="js/pages/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script>renderHeader(); renderFooter();</script>
+</body>
+</html>

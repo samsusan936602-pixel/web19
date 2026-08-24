@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LensVault — Premium Photography Accessories for Creators</title>
+  <meta name="description" content="LensVault offers premium camera organization, photo studio, and travel photography accessories. Organize your gear, elevate your studio, travel with confidence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/banners/hero.jpg" alt="Photography accessories" onerror="this.style.display='none'">
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Accessories For Creators</div>
+      <h1 class="hero-title">Gear That <span>Moves</span> With Your Vision</h1>
+      <p class="hero-subtitle">Premium organization, studio, and travel accessories designed for photographers who demand more from their gear.</p>
+      <div class="hero-actions">
+        <a href="shop.html" class="btn btn-primary btn-lg magnetic-btn">Shop Collection</a>
+        <a href="about.html" class="btn btn-secondary btn-lg">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>SCROLL</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="stats-section">
+        <div class="stat-item reveal">
+          <div class="stat-number" data-count="80">0</div>
+          <div class="stat-label">Products</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number" data-count="3">0</div>
+          <div class="stat-label">Collections</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number" data-count="15">0</div>
+          <div class="stat-label">K Creators</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number" data-count="7">0</div>
+          <div class="stat-label">Day Returns</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Explore</span>
+        <h2>Shop by Collection</h2>
+        <p>Three curated collections designed for every stage of your creative workflow.</p>
+      </div>
+      <div class="category-showcase">
+        <a href="shop.html?category=camera-organization" class="category-card reveal">
+          <div class="category-card-bg"><img src="images/banners/cat-organization.jpg" alt="Camera Organization" onerror="this.parentNode.style.background='linear-gradient(135deg,#1E1E24,#16161A)'"></div>
+          <div class="category-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="category-card-content">
+            <h3>Camera Organization</h3>
+            <p>Bag inserts, memory card holders, battery organizers</p>
+          </div>
+        </a>
+        <a href="shop.html?category=photo-studio" class="category-card reveal reveal-delay-1">
+          <div class="category-card-bg"><img src="images/banners/cat-studio.jpg" alt="Photo Studio" onerror="this.parentNode.style.background='linear-gradient(135deg,#1E1E24,#16161A)'"></div>
+          <div class="category-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="category-card-content">
+            <h3>Photo Studio</h3>
+            <p>Background tools, display accessories</p>
+          </div>
+        </a>
+        <a href="shop.html?category=travel-photography" class="category-card reveal reveal-delay-2">
+          <div class="category-card-bg"><img src="images/banners/cat-travel.jpg" alt="Travel Photography" onerror="this.parentNode.style.background='linear-gradient(135deg,#1E1E24,#16161A)'"></div>
+          <div class="category-card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="category-card-content">
+            <h3>Travel Photography</h3>
+            <p>Camera straps, lens pouches</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" style="background:var(--surface);">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Curated</span>
+        <h2>Featured Products</h2>
+        <p>Hand-picked accessories our creators love most.</p>
+      </div>
+      <div class="featured-products" id="featuredProducts">
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);"></div>
+      </div>
+      <div style="text-align:center;margin-top:var(--space-3xl);">
+        <a href="shop.html" class="btn btn-secondary btn-lg magnetic-btn">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section class="section">
+    <div class="container">
+      <div class="brand-story">
+        <div class="brand-story-image reveal">
+          <img src="images/banners/story.jpg" alt="LensVault story" onerror="this.style.background='var(--surface-elevated)';this.style.height='400px';">
+        </div>
+        <div class="brand-story-content reveal reveal-delay-1">
+          <span class="eyebrow">Our Mission</span>
+          <h2>Built by Creators, for Creators</h2>
+          <p>LensVault was born in Colorado from a simple frustration: photography accessories were either overpriced or underwhelming. We set out to change that.</p>
+          <p>Every product we curate meets our three standards: functional design, premium materials, and fair pricing. Because your gear should work as hard as you do.</p>
+          <a href="about.html" class="btn btn-secondary magnetic-btn" style="margin-top:var(--space-lg);">Read Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter reveal">
+        <div class="newsletter-content">
+          <span class="eyebrow" style="color:var(--accent);font-size:var(--fs-caption);text-transform:uppercase;letter-spacing:0.15em;">Stay Connected</span>
+          <h2 style="font-size:var(--fs-h2);margin:var(--space-md) 0;">Join the LensVault Community</h2>
+          <p style="color:var(--text-secondary);">Get 10% off your first order, plus early access to new products and creator stories.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Welcome to LensVault! Check your email for 10% off.'); this.reset();">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/animation.js"></script>
+  <script src="js/api/endpoints.js"></script>
+  <script src="js/api/client.js"></script>
+  <script src="js/api/mock.js"></script>
+  <script src="js/components/header.js"></script>
+  <script src="js/components/footer.js"></script>
+  <script src="js/components/product-card.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/app.js"></script>
+  <script>renderHeader('home'); renderFooter();</script>
+</body>
+</html>
