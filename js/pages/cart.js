@@ -29,9 +29,9 @@ function updateCartSummary() {
   var cart = Storage.getCart();
   document.getElementById('summarySubtotal').textContent = FormatUtil.price(totals.subtotal);
   document.getElementById('summaryShipping').textContent = totals.shipping === 0 ? 'Free' : FormatUtil.price(totals.shipping);
-  document.getElementById('summaryTax').textContent = FormatUtil.price(totals.tax);
+  document.getElementById('summaryTax').textContent = 'Calculated at payment';
   if (cart.coupon) { document.getElementById('summaryDiscount').textContent = '-' + FormatUtil.price(totals.discount); document.getElementById('discountRow').style.display = 'flex'; }
-  document.getElementById('summaryTotal').textContent = FormatUtil.price(totals.total + totals.shipping + totals.tax);
+  document.getElementById('summaryTotal').textContent = FormatUtil.price(totals.total + totals.shipping);
 }
 
 function applyCoupon() {
