@@ -93,7 +93,8 @@
   --z-header: 100;
   --z-drawer: 200;
   --z-modal: 300;
-  --z-overlay: 250;
+  /* The overlay must sit above page content but below drawers so drawer actions stay clickable. */
+  --z-overlay: 150;
   --z-toast: 400;
   --z-progress: 500;
 }
