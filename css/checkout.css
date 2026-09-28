@@ -1,0 +1,21 @@
+[hidden]{display:none!important}
+.secure-header{padding:24px 0;border-bottom:1px solid var(--border)}
+.secure-header .container{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.secure-brand{font-family:var(--font-heading);font-size:26px;color:var(--text-primary)}
+.secure-header nav{display:flex;gap:24px}
+.checkout-page h1{margin-bottom:28px}
+.checkout-section{margin-bottom:20px}.checkout-section p{margin-bottom:16px}
+.checkout-section label{display:block;margin-bottom:14px;font-size:14px;color:var(--text-secondary)}
+.checkout-section input,.checkout-section select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-elevated);color:var(--text-primary);font:inherit}
+.checkout-section input:focus,.checkout-section select:focus{outline:2px solid var(--accent);outline-offset:2px}
+.checkout-section .check-row{display:flex;gap:10px;align-items:center}.check-row input{width:auto;margin:0}
+.checkout-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.order-summary{align-self:start;position:sticky;top:24px}.order-summary h2{margin-bottom:20px}
+.checkout-summary-row{display:flex;justify-content:space-between;gap:16px;margin:12px 0}.checkout-total{border-top:1px solid var(--border);padding-top:16px;font-size:20px}
+.checkout-item{border-bottom:1px solid var(--border);padding:14px 0}.checkout-item small{display:block;color:var(--text-muted)}
+.checkout-notice{padding:16px;margin:12px 0;border:1px solid var(--border);border-radius:8px}
+.secure-footer{text-align:center;padding:36px 20px;color:var(--text-secondary)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.payment-dialog{margin:auto;max-width:480px;width:calc(100% - 32px);padding:28px;background:var(--surface);color:var(--text-primary);border:1px solid var(--border);border-radius:16px}
+.payment-dialog::backdrop{background:rgba(0,0,0,.7)}.payment-dialog p{margin:18px 0}.payment-dialog button{margin-right:10px}
+@media(max-width:640px){.checkout-pair{grid-template-columns:1fr}.secure-header nav{gap:12px}.order-summary{position:static}.secure-header .container{flex-wrap:wrap}}

@@ -1,0 +1,11 @@
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { createApp } from './app.mjs';
+import { gateway } from './gateway.mjs';
+const env=process.env;
+for(const key of ['AUTHORIZENET_API_LOGIN_ID','AUTHORIZENET_TRANSACTION_KEY','AUTHORIZENET_WEBHOOK_SIGNATURE_KEY','AUTHORIZENET_PUBLIC_CLIENT_KEY','PAYMENT_DB_PATH','PAYMENT_EVENT_LOG_PATH','SITE_URL'])if(!env[key])throw new Error(`Missing ${key}`);
+const products=JSON.parse(readFileSync(new URL('../../data/products.json',import.meta.url),'utf8'));
+const app=createApp({env,products,call:gateway(env)});
+const server=createServer(app.handler);server.requestTimeout=35000;server.headersTimeout=10000;
+server.listen(Number(env.PORT||4300),'127.0.0.1');
+setInterval(()=>app.tick().catch(()=>console.error('payment_worker_failed')),15000).unref();

@@ -17,10 +17,6 @@ function renderFooter() {
     '<span class="payment-icon" role="listitem"><img class="payment-logo payment-logo--mastercard" src="images/icons/payment/mastercard.svg" alt="Mastercard"></span>' +
     '<span class="payment-icon" role="listitem"><img class="payment-logo payment-logo--amex" src="images/icons/payment/amex.svg" alt="American Express"></span>' +
     '<span class="payment-icon" role="listitem"><img class="payment-logo payment-logo--discover" src="images/icons/payment/discover.svg" alt="Discover"></span>' +
-    '<span class="payment-icon" role="listitem"><img class="payment-logo payment-logo--paypal" src="images/icons/payment/paypal.svg" alt="PayPal"></span>' +
-    '<span class="payment-icon" role="listitem"><img class="payment-logo payment-logo--applepay" src="images/icons/payment/applepay.svg" alt="Apple Pay"></span>' +
-    '<span class="payment-icon" role="listitem"><img class="payment-logo payment-logo--googlepay" src="images/icons/payment/googlepay.svg" alt="Google Pay"></span>' +
-    '<span class="payment-icon" role="listitem"><img class="payment-logo payment-logo--shoppay" src="images/icons/payment/shoppay.svg" alt="Shop Pay"></span>' +
     '</div></div></div></footer>';
 
   document.body.insertAdjacentHTML('beforeend', footerHTML);

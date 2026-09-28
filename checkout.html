@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout — LensVault</title>
   <meta name="description" content="Review your shopping cart.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.authorize.net; connect-src 'self' https://*.authorize.net; frame-src https://*.authorize.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,45 +14,52 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/checkout.css?v=20260928">
 </head>
 <body>
-  <div id="header"></div>
+  <header class="secure-header"><div class="container"><a class="secure-brand" href="/">LensVault</a><nav aria-label="Checkout navigation"><a href="/shop.html">Continue shopping</a><a href="/cart.html">Edit cart</a></nav></div></header>
   <main class="checkout-page">
     <div class="container">
-      <h1 class="reveal" style="font-size:var(--fs-h1);margin-bottom:var(--space-2xl);">Checkout</h1>
+      <h1>Secure payment</h1>
+      <p>Your payment details are encrypted and processed securely.</p>
+      <p id="checkoutError" class="checkout-notice" role="alert" hidden></p>
+      <noscript>Please enable JavaScript to use secure checkout.</noscript>
       <section id="checkoutEmpty" class="checkout-section" hidden>
         <h2>Your cart is empty</h2>
         <p>Add an item before continuing.</p>
         <a class="btn btn-primary" href="shop.html">Browse Products</a>
       </section>
       <div id="checkoutLayout" class="checkout-layout">
-        <section class="checkout-section reveal" aria-live="polite">
-          <h3>Payment gateway</h3>
-          <p>Payment gateway is being updated. Your cart is saved in this browser and no payment has been submitted.</p>
-          <a class="btn btn-secondary" href="contact.html">Contact support</a>
-        </section>
-        <aside id="orderSummary" class="order-summary reveal reveal-delay-1">
-          <h3 style="font-family:var(--font-heading);font-size:var(--fs-h3);margin-bottom:var(--space-lg);">Order Summary</h3>
+        <form id="paymentForm" method="post" action="/api/payments/unavailable">
+          <section class="checkout-section"><h2>Contact</h2><label>Email<input id="email" type="email" autocomplete="email" required maxlength="254"></label></section>
+          <section class="checkout-section"><h2>Billing address</h2><div id="billingFields"></div><label class="check-row"><input id="sameAddress" type="checkbox" checked>Ship to my billing address</label></section>
+          <section class="checkout-section" id="shippingSection" hidden><h2>US shipping address</h2><div id="shippingFields"></div></section>
+          <section class="checkout-section"><h2>Delivery</h2><label>Shipping method<select id="shippingMethod"><option value="standard">Standard · 5–7 business days</option><option value="express">Express · 2–3 business days · $14.99</option><option value="overnight">Overnight · $29.99</option></select></label></section>
+          <section class="checkout-section"><h2>Card details</h2>
+            <label>Card number<input id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" required></label>
+            <div class="checkout-pair"><label>Expiration (MM/YY)<input id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="7" required></label><label>Security code<input id="cardCode" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required></label></div>
+            <button id="payButton" type="submit" class="btn btn-primary btn-block" disabled>Loading secure payment…</button>
+            <p id="paymentStatus" role="status" aria-live="polite"></p>
+          </section>
+        </form>
+        <aside id="orderSummary" class="order-summary">
+          <h2>Order Summary</h2>
           <div id="checkoutItems"></div>
-          <div class="cart-summary" style="margin-top:var(--space-lg);">
-            <div class="cart-summary-row"><span>Subtotal</span><span id="checkoutSubtotal">$0.00</span></div>
-            <div class="cart-summary-row"><span>Standard shipping</span><span id="checkoutShipping">$0.00</span></div>
-            <div class="cart-summary-row"><span>Tax</span><span>Calculated when payment is available</span></div>
-            <div class="cart-summary-row total"><span>Current total</span><span id="checkoutTotal" class="price">$0.00</span></div>
+          <div class="cart-summary">
+            <div class="checkout-summary-row"><span>Subtotal</span><span id="checkoutSubtotal">$0.00</span></div>
+            <div class="checkout-summary-row"><span>Discount</span><span id="checkoutDiscount">$0.00</span></div>
+            <div class="checkout-summary-row"><span>Shipping</span><span id="checkoutShipping">$0.00</span></div>
+            <div class="checkout-summary-row"><span>Tax</span><span>$0.00</span></div>
+            <div class="checkout-summary-row checkout-total"><span>Total (USD)</span><span id="checkoutTotal">$0.00</span></div>
           </div>
         </aside>
       </div>
     </div>
   </main>
-  <div id="footer"></div>
-  <script src="js/utils/storage.js"></script>
-  <script src="js/utils/format.js"></script>
-  <script src="js/utils/animation.js"></script>
-  <script src="js/components/header.js"></script>
-  <script src="js/components/footer.js"></script>
-  <script src="js/pages/checkout.js"></script>
-  <script src="js/app.js"></script>
-  <script>renderHeader(); renderFooter();</script>
+  <footer class="secure-footer">DANNY ARVEX LLC · <a href="mailto:support@dannyarvex.com">Contact support</a> · <a href="/privacy.html">Privacy</a> · <a href="/returns.html">Shipping &amp; returns</a></footer>
+  <dialog id="paymentDialog" class="payment-dialog" aria-labelledby="paymentDialogTitle"><h2 id="paymentDialogTitle">Payment status</h2><p id="paymentDialogText"></p><button id="closeDialog" type="button" class="btn btn-secondary">Close</button><button id="retryPayment" type="button" class="btn btn-primary" hidden>Try again</button></dialog>
+  <script src="js/utils/storage.js?v=20260928"></script>
+  <script src="https://js.authorize.net/v1/Accept.js" charset="utf-8"></script>
+  <script src="js/pages/checkout.js?v=20260928"></script>
 </body>
 </html>

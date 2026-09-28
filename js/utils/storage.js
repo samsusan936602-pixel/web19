@@ -18,6 +18,7 @@ const Storage = {
   },
 
   addToCart(product, quantity = 1, variants = {}) {
+    variants = Object.assign(Object.fromEntries((product.variants || []).map(v => [v.name, v.options[0]])), variants);
     const cart = this.getCart();
     const existingIndex = cart.items.findIndex(
       item => item.productId === product.id &&
@@ -94,7 +95,7 @@ const Storage = {
       discount,
       total: subtotal - discount,
       shipping: subtotal > 75 ? 0 : 6.99,
-      tax: (subtotal - discount) * 0.029,
+      tax: 0,
     };
   },
 

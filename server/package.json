@@ -1,0 +1,1 @@
+{"name":"dannyarvex-orders","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"test":"node --test test/*.test.mjs","check":"node --check src/domain.mjs && node --check src/gateway.mjs && node --check src/app.mjs && node --check src/server.mjs","build":"npm run check"}}
