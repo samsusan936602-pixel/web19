@@ -42,7 +42,7 @@ function renderHeader(activePage) {
     '<div class="cart-summary-row"><span>Shipping</span><span id="drawerShipping">Free</span></div>' +
     '<div class="cart-summary-row total"><span>Total</span><span id="drawerTotal" class="price">$0.00</span></div></div>' +
     '<a href="cart.html" class="btn btn-secondary btn-block" style="margin-bottom:var(--space-sm);">View Cart</a>' +
-    '<a href="checkout.html" class="btn btn-primary btn-block">Checkout</a></div></div>' +
+    '<a href="checkout.html?v=20260928-live" class="btn btn-primary btn-block">Checkout</a></div></div>' +
     '<div class="overlay" id="overlay" onclick="closeAll()"></div><div class="toast-container"></div>';
 
   document.body.insertAdjacentHTML('afterbegin', headerHTML);
@@ -105,8 +105,8 @@ function renderCartDrawer() {
   footer.style.display = 'block';
 }
 
-function updateDrawerQty(itemId, qty) { Storage.updateCartItem(itemId, qty); renderCartDrawer(); updateCartBadge(); }
-function removeDrawerItem(itemId) { Storage.removeFromCart(itemId); renderCartDrawer(); updateCartBadge(); showToast('Item removed from cart'); }
+function updateDrawerQty(itemId, qty) { Storage.updateCartItem(itemId, qty); renderCartDrawer(); if (typeof renderCartPage === 'function') renderCartPage(); updateCartBadge(); }
+function removeDrawerItem(itemId) { Storage.removeFromCart(itemId); renderCartDrawer(); if (typeof renderCartPage === 'function') renderCartPage(); updateCartBadge(); showToast('Item removed from cart'); }
 
 function handleSearch(query) {
   var resultsDiv = document.getElementById('searchResults');

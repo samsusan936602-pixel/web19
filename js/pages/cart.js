@@ -18,10 +18,11 @@ function renderCartPage() {
         '<span style="font-family:var(--font-mono);color:var(--accent);font-weight:600;">' + FormatUtil.price(item.price * item.quantity) + '</span>' +
         '<button class="cart-item-remove" onclick="removeCartPageItem(\'' + item.id + '\')" style="font-size:var(--fs-small);">Remove</button></div>';
     }).join('');
+  document.getElementById('cartSummaryBox').style.display = '';
   updateCartSummary();
 }
 
-function updateCartPageQty(itemId, qty) { qty = parseInt(qty); if (qty < 1) qty = 1; Storage.updateCartItem(itemId, qty); renderCartPage(); updateCartBadge(); }
+function updateCartPageQty(itemId, qty) { qty = Math.min(100, Math.max(1, parseInt(qty, 10) || 1)); Storage.updateCartItem(itemId, qty); renderCartPage(); updateCartBadge(); }
 function removeCartPageItem(itemId) { Storage.removeFromCart(itemId); renderCartPage(); updateCartBadge(); showToast('Item removed from cart'); }
 
 function updateCartSummary() {
