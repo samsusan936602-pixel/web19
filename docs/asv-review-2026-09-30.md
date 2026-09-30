@@ -1,6 +1,6 @@
 # ASV report review and remediation — 2026-09-30
 
-Status: **C. 仍有失败漏洞或公网暴露，不建议重新扫描。**
+Initial assessment status: **C. 仍有失败漏洞或公网暴露，不建议重新扫描。** This historical snapshot is superseded by the later remediation in `asv-follow-up-2026-09-30.md`. The merchant subsequently authorized direct SSH upgrade while retaining port 22; the later report records the actual 10.5p1 service and completed web hardening.
 
 The supplied report remains FAIL. No replacement ASV report or approved passing AoSC was obtained. The merchant instructed that public TCP/22 remain available. This document contains no credential values or customer contact information.
 

@@ -38,7 +38,7 @@ async function renderProducts() {
   var grid = document.getElementById('productGrid');
   var countEl = document.getElementById('productCount');
   if (countEl) countEl.textContent = filtered.length;
-  if (filtered.length === 0) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:var(--space-4xl);color:var(--text-muted);"><p style="font-size:var(--fs-h4);">No products found</p></div>'; return; }
+  if (filtered.length === 0) { grid.innerHTML = '<div data-style-key="b90e95aa9b73"><p data-style-key="9c5f58dbbee8">No products found</p></div>'; return; }
 
   var start = (shopState.page - 1) * shopState.limit;
   grid.innerHTML = filtered.slice(start, start + shopState.limit).map(function(p) { return renderProductCard(p); }).join('');
@@ -50,9 +50,9 @@ function renderPagination(total) {
   var totalPages = Math.ceil(total / shopState.limit);
   var pag = document.getElementById('pagination'); if (!pag || totalPages <= 1) { if (pag) pag.innerHTML = ''; return; }
   var html = '';
-  if (shopState.page > 1) html += '<button class="btn btn-secondary btn-sm" onclick="changePage(' + (shopState.page - 1) + ')">Prev</button>';
-  for (var i = 1; i <= totalPages; i++) { html += i === shopState.page ? '<button class="btn btn-primary btn-sm">' + i + '</button>' : '<button class="btn btn-secondary btn-sm" onclick="changePage(' + i + ')">' + i + '</button>'; }
-  if (shopState.page < totalPages) html += '<button class="btn btn-secondary btn-sm" onclick="changePage(' + (shopState.page + 1) + ')">Next</button>';
+  if (shopState.page > 1) html += '<button class="btn btn-secondary btn-sm" data-handler-click="changePage(' + (shopState.page - 1) + ')">Prev</button>';
+  for (var i = 1; i <= totalPages; i++) { html += i === shopState.page ? '<button class="btn btn-primary btn-sm">' + i + '</button>' : '<button class="btn btn-secondary btn-sm" data-handler-click="changePage(' + i + ')">' + i + '</button>'; }
+  if (shopState.page < totalPages) html += '<button class="btn btn-secondary btn-sm" data-handler-click="changePage(' + (shopState.page + 1) + ')">Next</button>';
   pag.innerHTML = html;
 }
 

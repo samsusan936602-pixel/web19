@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login — LensVault</title>
   <meta name="description" content="Sign in to your LensVault account.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts-local.css">
   <link rel="stylesheet" href="css/variables.css?v=20260917-checkout-fix">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="/css/inline-migrated.css?v=20260930">
 </head>
 <body>
   <div id="header"></div>
@@ -21,31 +20,31 @@
     <div class="auth-card scale-in">
       <h1>Welcome Back</h1>
       <p class="auth-subtitle">Sign in to your LensVault account</p>
-      <form onsubmit="event.preventDefault(); handleLogin(event);">
+      <form data-handler-submit="event.preventDefault(); handleLogin(event);">
         <div class="form-group">
           <label class="form-label">Email Address</label>
           <input type="email" class="form-input" id="loginEmail" required placeholder="your@email.com">
         </div>
         <div class="form-group">
           <label class="form-label">Password</label>
-          <input type="password" class="form-input" id="loginPassword" required placeholder="••••••••">
+          <input type="password" autocomplete="off" class="form-input" id="loginPassword" required placeholder="••••••••">
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-lg);">
-          <label class="checkbox-group" style="margin:0;">
+        <div data-style-key="b2b16e7054cf">
+          <label class="checkbox-group" data-style-key="38965f9b18ca">
             <input type="checkbox" id="rememberMe">
             <label for="rememberMe">Remember me</label>
           </label>
-          <a href="#" style="font-size:var(--fs-small);">Forgot password?</a>
+          <a href="#" data-style-key="94fd51ba92ab">Forgot password?</a>
         </div>
         <button type="submit" class="btn btn-primary btn-block btn-lg magnetic-btn">Sign In</button>
       </form>
       <div class="auth-divider">OR</div>
       <div class="social-auth">
-        <button class="social-auth-btn" onclick="showToast('Google login coming soon')">
+        <button class="social-auth-btn" data-handler-click="showToast('Google login coming soon')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z" fill="#EA4335"/></svg>
           Google
         </button>
-        <button class="social-auth-btn" onclick="showToast('Apple login coming soon')">
+        <button class="social-auth-btn" data-handler-click="showToast('Apple login coming soon')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           Apple
         </button>
@@ -56,31 +55,16 @@
 
   <div id="footer"></div>
 
-  <script src="js/utils/storage.js?v=20260928"></script>
-  <script src="js/utils/format.js"></script>
-  <script src="js/utils/animation.js"></script>
-  <script src="js/api/endpoints.js"></script>
-  <script src="js/api/client.js"></script>
-  <script src="js/api/mock.js"></script>
-  <script src="js/components/header.js?v=20260928-review"></script>
-  <script src="js/components/footer.js"></script>
-  <script src="js/app.js"></script>
-  <script>
-    renderHeader(); renderFooter();
-    function handleLogin(e) {
-      var email = document.getElementById('loginEmail').value;
-      apiClient.post(ENDPOINTS.login, { email: email, password: document.getElementById('loginPassword').value }).then(function(res) {
-        apiClient.setToken(res.token);
-        Storage.setUser(res.user);
-        showToast('Welcome back!');
-        setTimeout(function() { window.location.href = 'index.html'; }, 1000);
-      }).catch(function() {
-        Storage.setUser({ id: 1, email: email, name: email.split('@')[0] });
-        apiClient.setToken('mock_token');
-        showToast('Welcome back!');
-        setTimeout(function() { window.location.href = 'index.html'; }, 1000);
-      });
-    }
-  </script>
+  <script src="js/utils/storage.js?v=20260930-csp"></script>
+  <script src="js/utils/format.js?v=20260930-csp"></script>
+  <script src="js/utils/animation.js?v=20260930-csp"></script>
+  <script src="js/api/endpoints.js?v=20260930-csp"></script>
+  <script src="js/api/client.js?v=20260930-csp"></script>
+  <script src="js/api/mock.js?v=20260930-csp"></script>
+  <script src="js/components/header.js?v=20260930-csp"></script>
+  <script src="js/components/footer.js?v=20260930-csp"></script>
+  <script src="js/app.js?v=20260930-csp"></script>
+  <script src="/js/inline/login-1.js?v=20260930"></script>
+  <script src="/js/csp-events.js?v=20260930"></script>
 </body>
 </html>

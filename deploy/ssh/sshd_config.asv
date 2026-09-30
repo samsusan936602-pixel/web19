@@ -1,0 +1,29 @@
+# OpenSSH 10.5p1: reuse existing host keys and existing authorized_keys.
+Port 22
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+AuthorizedKeysFile .ssh/authorized_keys
+AuthorizedKeysCommand /usr/bin/ecs_config_instance_connect --uid %U
+AuthorizedKeysCommandUser nobody
+PermitRootLogin prohibit-password
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM yes
+X11Forwarding no
+AllowAgentForwarding no
+DisableForwarding yes
+PermitTunnel no
+PermitEmptyPasswords no
+UseDNS no
+PrintMotd no
+SyslogFacility AUTHPRIV
+LoginGraceTime 60
+MaxAuthTries 3
+MaxStartups 10:30:60
+Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-ctr
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group16-sha512,diffie-hellman-group14-sha256
+AcceptEnv LANG LC_* LANGUAGE
+Subsystem sftp internal-sftp

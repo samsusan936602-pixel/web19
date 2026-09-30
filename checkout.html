@@ -6,15 +6,14 @@
   <title>Checkout — LensVault</title>
   <meta name="description" content="Review your shopping cart.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.authorize.net; connect-src 'self' https://api2.authorize.net; frame-src https://js.authorize.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.authorize.net; connect-src 'self' https://api2.authorize.net; frame-src https://js.authorize.net; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="stylesheet" href="/css/fonts-local.css">
   <link rel="stylesheet" href="css/variables.css?v=20260917-checkout-fix">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/checkout.css?v=20260928">
+  <link rel="stylesheet" href="/css/inline-migrated.css?v=20260930">
 </head>
 <body>
   <header class="secure-header"><div class="container"><a class="secure-brand" href="/">LensVault</a><nav aria-label="Checkout navigation"><a href="/shop.html">Continue shopping</a><a href="/cart.html">Edit cart</a></nav></div></header>
@@ -37,7 +36,7 @@
           <section class="checkout-section"><h2>Delivery</h2><label>Shipping method<select id="shippingMethod"><option value="standard">Standard · 5–7 business days</option><option value="express">Express · 2–3 business days · $14.99</option><option value="overnight">Overnight · $29.99</option></select></label></section>
           <section class="checkout-section"><h2>Card details</h2>
             <label>Card number<input id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" required></label>
-            <div class="checkout-pair"><label>Expiration (MM/YY)<input id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="7" required></label><label>Security code<input id="cardCode" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required></label></div>
+            <div class="checkout-pair"><label>Expiration (MM/YY)<input id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="7" required></label><label>Security code<input id="cardCode" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required></label></div>
             <button id="payButton" type="submit" class="btn btn-primary btn-block" disabled>Loading secure payment…</button>
             <p id="paymentStatus" role="status" aria-live="polite"></p>
           </section>
@@ -58,8 +57,8 @@
   </main>
   <footer class="secure-footer">DANNY ARVEX LLC · <a href="mailto:support@dannyarvex.com">Contact support</a> · <a href="/privacy.html">Privacy</a> · <a href="/returns.html">Shipping &amp; returns</a></footer>
   <dialog id="paymentDialog" class="payment-dialog" aria-labelledby="paymentDialogTitle"><h2 id="paymentDialogTitle">Payment status</h2><p id="paymentDialogText"></p><button id="closeDialog" type="button" class="btn btn-secondary">Close</button><button id="retryPayment" type="button" class="btn btn-primary" hidden>Try again</button></dialog>
-  <script src="js/utils/storage.js?v=20260928"></script>
+  <script src="js/utils/storage.js?v=20260930-csp"></script>
   <script src="https://js.authorize.net/v1/Accept.js" charset="utf-8"></script>
-  <script src="js/pages/checkout.js?v=20260928"></script>
+  <script src="js/pages/checkout.js?v=20260930-csp"></script>
 </body>
 </html>

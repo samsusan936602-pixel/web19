@@ -14,7 +14,7 @@ async function loadProductDetail() {
   var products = window.LensVaultProducts || [];
   if (products.length === 0) { await new Promise(function(r) { setTimeout(r, 500); }); return loadProductDetail(); }
   currentProduct = products.find(function(p) { return p.id === productId; });
-  if (!currentProduct) { document.getElementById('productDetailContainer').innerHTML = '<div style="text-align:center;padding:var(--space-4xl);"><h1>Product not found</h1><a href="shop.html" class="btn btn-primary" style="margin-top:var(--space-lg);">Back to Shop</a></div>'; return; }
+  if (!currentProduct) { document.getElementById('productDetailContainer').innerHTML = '<div data-style-key="744b0af3d964"><h1>Product not found</h1><a href="shop.html" class="btn btn-primary" data-style-key="64144a7a49e8">Back to Shop</a></div>'; return; }
   Storage.addRecentlyViewed(productId);
   renderProductDetail();
   loadRelatedProducts();
@@ -29,7 +29,7 @@ function renderProductDetail() {
   if (gallery) {
     var images = p.images || [];
     gallery.innerHTML = '<div class="product-gallery-main"><img src="' + (images[0] || '') + '" alt="' + p.name + '" id="mainProductImage"></div>' +
-      '<div class="product-gallery-thumbs">' + images.map(function(img, i) { return '<div class="product-gallery-thumb' + (i === 0 ? ' active' : '') + '" onclick="changeMainImage(' + i + ')"><img src="' + img + '" alt="' + p.name + ' ' + (i+1) + '"></div>'; }).join('') + '</div>';
+      '<div class="product-gallery-thumbs">' + images.map(function(img, i) { return '<div class="product-gallery-thumb' + (i === 0 ? ' active' : '') + '" data-handler-click="changeMainImage(' + i + ')"><img src="' + img + '" alt="' + p.name + ' ' + (i+1) + '"></div>'; }).join('') + '</div>';
   }
 
   var info = document.getElementById('productInfo');
@@ -40,8 +40,8 @@ function renderProductDetail() {
       '<div class="product-info-price">' + FormatUtil.price(p.price) + (hasDiscount ? '<span class="original">' + FormatUtil.price(p.compareAtPrice) + '</span>' : '') + '</div>' +
       '<p class="product-info-description">' + (p.description || '') + '</p>' +
       '<div class="product-variants" id="productVariants"></div>' +
-      '<div class="product-quantity"><span class="variant-group-label">Quantity</span><div class="quantity-selector"><button onclick="changeQty(-1)">-</button><input type="number" id="qtyInput" value="1" min="1" onchange="updateQty(this.value)"><button onclick="changeQty(1)">+</button></div></div>' +
-      '<div class="product-actions"><button class="btn btn-primary btn-lg btn-block magnetic-btn" onclick="addProductToCart()">Add to Cart</button><button class="btn btn-secondary btn-lg" onclick="toggleWishlist()" id="wishlistBtn">Save</button></div>' +
+      '<div class="product-quantity"><span class="variant-group-label">Quantity</span><div class="quantity-selector"><button data-handler-click="changeQty(-1)">-</button><input type="number" id="qtyInput" value="1" min="1" data-handler-change="updateQty(this.value)"><button data-handler-click="changeQty(1)">+</button></div></div>' +
+      '<div class="product-actions"><button class="btn btn-primary btn-lg btn-block magnetic-btn" data-handler-click="addProductToCart()">Add to Cart</button><button class="btn btn-secondary btn-lg" data-handler-click="toggleWishlist()" id="wishlistBtn">Save</button></div>' +
       '<div class="product-meta"><div class="product-meta-row"><span class="product-meta-label">SKU</span><span class="product-meta-value">' + (p.sku || p.id) + '</span></div>' +
       '<div class="product-meta-row"><span class="product-meta-label">Category</span><span class="product-meta-value">' + FormatUtil.categoryLabel(p.category) + '</span></div>' +
       '<div class="product-meta-row"><span class="product-meta-label">Subcategory</span><span class="product-meta-value">' + FormatUtil.categoryLabel(p.subcategory) + '</span></div>' +
@@ -50,7 +50,7 @@ function renderProductDetail() {
     var vc = document.getElementById('productVariants');
     if (vc && p.variants && p.variants.length > 0) {
       vc.innerHTML = p.variants.map(function(v) {
-        return '<div class="variant-group"><div class="variant-group-label">' + v.name + '</div><div class="variant-options">' + v.options.map(function(opt) { return '<button class="variant-option" onclick="selectVariant(\'' + v.name + '\', \'' + opt + '\', this)">' + opt + '</button>'; }).join('') + '</div></div>';
+        return '<div class="variant-group"><div class="variant-group-label">' + v.name + '</div><div class="variant-options">' + v.options.map(function(opt) { return '<button class="variant-option" data-handler-click="selectVariant(\'' + v.name + '\', \'' + opt + '\', this)">' + opt + '</button>'; }).join('') + '</div></div>';
       }).join('');
     }
   }

@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop — LensVault</title>
   <meta name="description" content="Browse premium photography accessories. Camera organization, photo studio, and travel photography gear.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts-local.css">
   <link rel="stylesheet" href="css/variables.css?v=20260917-checkout-fix">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="/css/inline-migrated.css?v=20260930">
 </head>
 <body>
   <div id="header"></div>
@@ -20,11 +19,11 @@
   <section class="shop-hero">
     <div class="container">
       <h1 class="reveal">Shop All Products</h1>
-      <p class="reveal reveal-delay-1" style="color:var(--text-secondary);max-width:500px;margin:var(--space-md) auto 0;">Premium accessories for every creator. Free shipping on orders over $75.</p>
+      <p class="reveal reveal-delay-1" data-style-key="dcc5a285c94a">Premium accessories for every creator. Free shipping on orders over $75.</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  <section class="section" data-style-key="89ac7bd639a6">
     <div class="container">
       <div class="shop-layout">
         <aside class="filter-sidebar reveal">
@@ -46,12 +45,12 @@
           </div>
           <div class="filter-group">
             <h4>Price Range</h4>
-            <div style="display:flex;gap:var(--space-sm);align-items:center;">
-              <input type="number" id="minPrice" placeholder="Min" style="width:80px;padding:0.5rem;font-size:var(--fs-small);" min="0">
-              <span style="color:var(--text-muted);">—</span>
-              <input type="number" id="maxPrice" placeholder="Max" style="width:80px;padding:0.5rem;font-size:var(--fs-small);" min="0">
+            <div data-style-key="79299d5e5fa9">
+              <input type="number" id="minPrice" placeholder="Min" data-style-key="4f0dca798696" min="0">
+              <span data-style-key="805f01b170a3">—</span>
+              <input type="number" id="maxPrice" placeholder="Max" data-style-key="4f0dca798696" min="0">
             </div>
-            <button class="btn btn-secondary btn-sm btn-block" style="margin-top:var(--space-md);" onclick="renderProducts()">Apply Price</button>
+            <button class="btn btn-secondary btn-sm btn-block" data-style-key="84e52f08e254" data-handler-click="renderProducts()">Apply Price</button>
           </div>
         </aside>
 
@@ -68,11 +67,11 @@
             </div>
           </div>
           <div class="product-grid" id="productGrid">
-            <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);"></div>
-            <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);"></div>
-            <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);"></div>
+            <div class="skeleton" data-style-key="7fe7461b0435"></div>
+            <div class="skeleton" data-style-key="7fe7461b0435"></div>
+            <div class="skeleton" data-style-key="7fe7461b0435"></div>
           </div>
-          <div id="pagination" style="display:flex;gap:var(--space-sm);justify-content:center;margin-top:var(--space-3xl);"></div>
+          <div id="pagination" data-style-key="c0248e5b8700"></div>
         </div>
       </div>
     </div>
@@ -80,17 +79,18 @@
 
   <div id="footer"></div>
 
-  <script src="js/utils/storage.js?v=20260928"></script>
-  <script src="js/utils/format.js"></script>
-  <script src="js/utils/animation.js"></script>
-  <script src="js/api/endpoints.js"></script>
-  <script src="js/api/client.js"></script>
-  <script src="js/api/mock.js"></script>
-  <script src="js/components/header.js?v=20260928-review"></script>
-  <script src="js/components/footer.js"></script>
-  <script src="js/components/product-card.js"></script>
-  <script src="js/pages/shop.js"></script>
-  <script src="js/app.js"></script>
-  <script>renderHeader('shop'); renderFooter();</script>
+  <script src="js/utils/storage.js?v=20260930-csp"></script>
+  <script src="js/utils/format.js?v=20260930-csp"></script>
+  <script src="js/utils/animation.js?v=20260930-csp"></script>
+  <script src="js/api/endpoints.js?v=20260930-csp"></script>
+  <script src="js/api/client.js?v=20260930-csp"></script>
+  <script src="js/api/mock.js?v=20260930-csp"></script>
+  <script src="js/components/header.js?v=20260930-csp"></script>
+  <script src="js/components/footer.js?v=20260930-csp"></script>
+  <script src="js/components/product-card.js?v=20260930-csp"></script>
+  <script src="js/pages/shop.js?v=20260930-csp"></script>
+  <script src="js/app.js?v=20260930-csp"></script>
+  <script src="/js/inline/shop-1.js?v=20260930"></script>
+  <script src="/js/csp-events.js?v=20260930"></script>
 </body>
 </html>

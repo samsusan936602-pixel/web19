@@ -7,16 +7,16 @@ function renderCartPage() {
   var container = document.getElementById('cartListContainer');
   if (!container) return;
   if (cart.items.length === 0) {
-    container.innerHTML = '<div style="text-align:center;padding:var(--space-4xl);"><h2>Your cart is empty</h2><p style="margin:var(--space-md) 0 var(--space-lg);">Discover premium accessories for your photography gear.</p><a href="shop.html" class="btn btn-primary">Browse Products</a></div>';
+    container.innerHTML = '<div data-style-key="744b0af3d964"><h2>Your cart is empty</h2><p data-style-key="81570d704007">Discover premium accessories for your photography gear.</p><a href="shop.html" class="btn btn-primary">Browse Products</a></div>';
     var sb = document.getElementById('cartSummaryBox'); if (sb) sb.style.display = 'none'; return;
   }
   container.innerHTML = '<div class="cart-list-header"><span>Product</span><span>Price</span><span>Quantity</span><span>Total</span><span></span></div>' +
     cart.items.map(function(item) {
-      return '<div class="cart-list-item"><div class="cart-list-product"><img src="' + item.image + '" alt="' + item.name + '"><div><div style="font-weight:500;color:var(--text-primary);">' + item.name + '</div></div></div>' +
-        '<span style="font-family:var(--font-mono);color:var(--text-secondary);">' + FormatUtil.price(item.price) + '</span>' +
-        '<div class="quantity-selector"><button onclick="updateCartPageQty(\'' + item.id + '\', ' + (item.quantity - 1) + ')">-</button><input type="number" value="' + item.quantity + '" min="1" onchange="updateCartPageQty(\'' + item.id + '\', this.value)" style="width:50px;text-align:center;border:none;background:transparent;font-family:var(--font-mono);"><button onclick="updateCartPageQty(\'' + item.id + '\', ' + (item.quantity + 1) + ')">+</button></div>' +
-        '<span style="font-family:var(--font-mono);color:var(--accent);font-weight:600;">' + FormatUtil.price(item.price * item.quantity) + '</span>' +
-        '<button class="cart-item-remove" onclick="removeCartPageItem(\'' + item.id + '\')" style="font-size:var(--fs-small);">Remove</button></div>';
+      return '<div class="cart-list-item"><div class="cart-list-product"><img src="' + item.image + '" alt="' + item.name + '"><div><div data-style-key="68753a2886d5">' + item.name + '</div></div></div>' +
+        '<span data-style-key="461f867d8184">' + FormatUtil.price(item.price) + '</span>' +
+        '<div class="quantity-selector"><button data-handler-click="updateCartPageQty(\'' + item.id + '\', ' + (item.quantity - 1) + ')">-</button><input type="number" value="' + item.quantity + '" min="1" data-handler-change="updateCartPageQty(\'' + item.id + '\', this.value)" data-style-key="2e85a784c8b7"><button data-handler-click="updateCartPageQty(\'' + item.id + '\', ' + (item.quantity + 1) + ')">+</button></div>' +
+        '<span data-style-key="34d7b577cd96">' + FormatUtil.price(item.price * item.quantity) + '</span>' +
+        '<button class="cart-item-remove" data-handler-click="removeCartPageItem(\'' + item.id + '\')" data-style-key="94fd51ba92ab">Remove</button></div>';
     }).join('');
   document.getElementById('cartSummaryBox').style.display = '';
   updateCartSummary();

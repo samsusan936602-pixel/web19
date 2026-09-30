@@ -5,7 +5,7 @@
 
 function renderFooter() {
   var footerHTML = '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
-    '<div class="footer-brand"><h3>Lens<span style="color:var(--accent);">Vault</span></h3><p>Premium accessories for creators. Organize your gear, elevate your studio, and travel with confidence.</p>' +
+    '<div class="footer-brand"><h3>Lens<span data-style-key="10d73d12694f">Vault</span></h3><p>Premium accessories for creators. Organize your gear, elevate your studio, and travel with confidence.</p>' +
     '<address class="footer-business"><strong>DANNY ARVEX LLC</strong><span>11001 W 120th Ave, Suite 400<br>Broomfield, CO 80021</span><a href="mailto:support@dannyarvex.com">support@dannyarvex.com</a></address>' +
     '</div>' +
     '<div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html?category=camera-organization">Camera Organization</a></li><li><a href="shop.html?category=photo-studio">Photo Studio</a></li><li><a href="shop.html?category=travel-photography">Travel Photography</a></li><li><a href="shop.html">All Products</a></li></ul></div>' +
