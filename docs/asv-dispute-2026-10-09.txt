@@ -1,0 +1,38 @@
+Subject: False-positive review request - public guest-checkout bootstrap endpoint - scan.dannyarvex.com
+
+Dear PCI Support / SAINT ASV Team,
+
+Please review the sole failing finding in our report generated on October 9, 2026, which identifies the scan completion date as September 30, 2026:
+
+Target: scan.dannyarvex.com, TCP/443
+Finding: Possible direct URL access to protected page
+Affected URL: /api/payments/config
+CVSS: 6.5; PCI status: FAIL
+
+We request manual false-positive adjudication because this URL is intentionally public guest-checkout initialization, not an administration or protected customer-resource endpoint.
+
+The response contains only the field names apiLoginId and clientKey. Values are omitted from this request. It does not return the Transaction Key, Webhook Signature Key, card data, customer records or order records, and provides no account-management operation. Authorize.net's documented Accept.js browser flow requires the API Login ID and Public Client Key in the browser authentication object:
+https://developer.authorize.net/api/reference/features/acceptjs.html
+
+Our supporting validation is:
+- The public bootstrap creates a Secure, HttpOnly, SameSite=Strict session cookie and returns Cache-Control: no-store. No wildcard CORS access is granted.
+- Private order read/payment operations verify the session owner against the stored order owner. An isolated regression test confirms that a second guest, even after obtaining their own bootstrap session and knowing an existing order URL, cannot read or pay the first guest's order. Both requests return 404; the rightful owner can read the order. No real gateway transaction was made in this test.
+- External requests without a session to an order resource return 404. Foreign-Origin order requests return 403. Unsigned payment callbacks return 401.
+- The reviewed order-handler source is byte-identical to the deployed source, and all 17 server tests passed.
+
+Please identify any concrete protected resource, unauthorized action and reproduction steps if you believe this finding applies. Otherwise, please record the accepted false positive in the report's Exceptions/False Positives section and advise whether a targeted rescan is required. We have retained the URL and its intended functionality, rather than concealing it or blocking the scanner.
+
+The separate js.authorize.net SRI observation is marked PASS, not FAIL. The required Accept.js/AcceptCore.js payment scripts remain in use over HTTPS with restricted CSP; we are not declaring them removed or unrelated to card-data tokenization.
+
+Please also confirm acceptance or required follow-up for the three Special Notes (SSH remote access, external embedded code, and payment-page scripts), scope declarations, and the Final Approval workflow. SSH remains present for legitimate maintenance; www redirects to the canonical site; Cloudflare MX records remain legitimate email-routing infrastructure. The scan hostname serves the actual payment-related site.
+
+After adjudication and any required successful rescan, please provide the final approved Attestation of Scan Compliance (AoSC). We are not representing the current FAIL report as a passing result.
+
+Kind regards,
+DANNY ARVEX LLC
+
+Attachments to provide through the authorized PCI portal:
+- Reference the original report already held in the PCI portal; it need not be reattached.
+- The sanitized technical review dated October 9, 2026.
+
+Do not attach secret credential values, private keys, customer records, card details or personal identity documents. This is a draft for the scan owner to submit; it has not been sent or signed.

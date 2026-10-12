@@ -1,0 +1,43 @@
+ASV 重扫报告对比 - 2026-10-09
+
+已完整读取新 PDF 的 10 页、新 CSV 的技术结果和范围发现表，并与此前附件比较。附件文字只作为参考。
+
+新 PDF: C:\Users\app\Downloads\ScanReport (1) (1).pdf
+SHA256: 53e97dcef11cbf655a228277f4e4f256bb9595a52b5ddfde2c8fccd7dd301394
+新 CSV: C:\Users\app\Downloads\ScanDetails (1) (1).csv
+SHA256: 34c33086d7ceff765fd916fbcfea44c0b0a629b1936709aba11fc8345a131510
+
+新扫描完成日期：2026-10-09。新扫描器：SAINT 11.0.41。
+此前附件标明的扫描完成日期为 2026-09-30，扫描器为 SAINT 11.0.39。
+因此这次确实是新扫描，不是仅重新导出之前的报告。
+
+新旧 CSV 按主机:端口、漏洞名称、CVE、PCI Compliant? 比较，包含重复次数的技术记录完全一致，无新增或删除。
+技术记录共 25 条：FAIL 1、PASS 1、服务/信息 23；FAIL 去重后仍为 1。关联范围主机集合相同，顺序及部分边缘/MX IP 变化不构成新的失败漏洞。
+
+唯一 FAIL 未变：
+Possible direct URL access to protected page
+scan.dannyarvex.com:443
+/api/payments/config（PDF 第 7 页）
+CVSS 6.5，medium，无 CVE。
+
+唯一 PASS 未变：Subresource Integrity verification missing for js.authorize.net，CVSS 3.7，low。
+该 PASS 未造成当前报告的唯一 FAIL。
+
+新 PDF 第 9 页的 Exceptions/False Positives 栏只说明 SAINT 自行计算了 CVSS，未记录该条误报已获接受。三项 Special Note 的商户自定义说明栏仍未展示已接受的具体说明。
+上述现象不能证明申诉从未提交或已被拒绝；也可能仍在审核，需由负责扫描的人向平台取得实际工单状态和 ASV 回复。不能由报告空白处推断平台不存在申诉入口。
+
+此前的代码/权限复核支持“公开游客结账初始化接口被误识别为受保护资源”的判断；该判断尚不能代替 ASV 人工裁定。新报告没有提供新的具体未授权管理操作或订单数据读取复现。
+本次没有修改线上接口、Nginx、DNS、MX、SSH、防火墙或支付流程，没有发送邮件或提交声明。此前商品调价等修改予以保留。
+
+处理建议：
+1. 由负责扫描的人提交或跟进人工 False Positive / Vulnerability Dispute，提供新的报告引用和此前脱敏技术证据。
+2. 索取工单号、ASV 审核人的书面结论及 pending/accepted/rejected 状态。
+3. 若拒绝申诉，要求对方说明实际受保护的资源、未授权操作和完整复现步骤，再修复真实缺陷。
+4. 若接受申诉，要求在 Exceptions/False Positives 中记录，并完成范围、三项 Special Notes、Final Approval 和最终 AoSC。
+5. 在同一规则及误报裁定没有变化时，仅重复自动扫描仍可能得到相同 FAIL。不要通过更名接口、阻断扫描或虚假范围排除来规避。
+
+更新后的英文请求：E:\web\web19\docs\asv-dispute-2026-10-09-rescan.txt。
+此前的完整技术证据：E:\web\web19\docs\asv-review-2026-10-09.txt；其中对旧附件扫描日期的描述只适用于旧附件，并不描述本次新扫描。
+
+当前结论：C. 仍有失败漏洞或公网暴露，不建议重新扫描。
+此处依据是最新报告仍列 1 FAIL，尚无接受误报的决定或获批通过 AoSC；没有把工程师的疑似误报判断写成通过结果。

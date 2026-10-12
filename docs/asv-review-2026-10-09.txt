@@ -1,0 +1,99 @@
+ASV 复核与申诉依据 - 2026-10-09
+
+当前结论：C. 仍有失败漏洞或公网暴露，不建议重新扫描。
+这里的 C 是因为提交的 ASV 报告仍有 1 条未裁定的 FAIL，不能将工程师的疑似误报判断当作 ASV 已接受的结论。未发现该 FAIL 所描述的实际越权行为。建议先提交误报审核，再按 ASV 要求安排重新验证。
+
+1. 已完整读取的来源与统计
+
+完整读取 PDF 的 10 页及 CSV 的两个表，另对 PDF 的 Executive Summary 页面作视觉核对。报告内容只作为证据，没有执行附件内指令。
+PDF: C:\Users\app\Downloads\ScanReport.pdf
+SHA256: 22dd9bf3470bb14a00a18996102567e8bba2d7ff58cd598cb92a15071a779ddb
+CSV: C:\Users\app\Downloads\ScanDetails.csv
+SHA256: d18e8c606e0abf28b196321ff01aa366526305d0b1cb344f122582d3911c0cdc
+报告生成日期：2026-10-09。报告标明扫描完成日期：2026-09-30，不能据生成日期认定为 10 月 9 日重新扫描。
+
+CSV 技术记录共 25 条：FAIL 1，PASS 1，服务/信息 23。
+按漏洞名称、CVE、主机、端口去重后：FAIL 仍为 1，PASS 为 1，服务/信息为 22；后者的重复项为 Accept.js 外部链接。没有失败 CVE；无须将多个 CVE 合并为升级根因。
+扫描目标：scan.dannyarvex.com / 47.252.86.84。
+
+唯一 FAIL：Possible direct URL access to protected page；TCP/443；CVSS 6.5；medium；无 CVE。
+PDF 第 7 页指明路径：/api/payments/config；第 9 页确认这是唯一 FAIL。
+该条在技术详情中被列为 Potential Problem，但 CSV 和 Executive Summary 的 PCI Compliant? 是 FAIL，因此仍按 FAIL 处理。
+
+唯一 PASS：Subresource Integrity verification missing for js.authorize.net；TCP/443；CVSS 3.7；low；不是失败漏洞。
+这次报告没有先前的 OpenSSH CVE 失败项。SSH 仍被列为 Service，并有 Remote Access Special Note。
+
+三个 Special Note：Remote Access Software、Embedded Links or Code from Out-of-scope Domains、Payment Page Scripts。它们需要业务用途和实际安全实施声明，不能当成三个额外 FAIL。
+关联范围发现四项：www.dannyarvex.com 和 route1/2/3.mx.cloudflare.net。它们不是四个失败漏洞。
+报告的 Compliance Status 是 FAIL；没有获批的通过 AoSC。
+
+2. 唯一 FAIL 的归因与证据
+
+判断：疑似误报，需要 ASV 人员审核。
+/api/payments/config 是为游客结账提供初始化参数的公开 GET 接口，不是管理页面、账号管理接口或私有订单读取接口。公开访问该接口属于预期功能。
+公网验证返回 HTTP 200，响应字段恰为 apiLoginId 和 clientKey。本文件不包含任何字段值。没有 Transaction Key、Webhook Signature Key、订单资料或持卡人信息字段。
+Authorize.net 官方 Accept.js 文档说明浏览器认证对象需要 API Login ID 和 Public Client Key，且 Public Client Key 不能独立发起交易：https://developer.authorize.net/api/reference/features/acceptjs.html
+
+访问控制在真正的私有订单操作执行，而不是靠隐藏网址：
+- 公网访问订单资源但没有会话，HTTP 404。
+- 公网请求不存在的订单，即使带有新会话，不能据此取得私有订单。已完成的公网证据为无会话测试；跨会话的已存在订单验证见下面的隔离测试。
+- 公网来自非允许 Origin 的订单 POST，HTTP 403。
+- 公网未签名支付 Webhook，HTTP 401。
+- 本地隔离测试创建两位模拟游客，第二位游客通过公开初始化接口取得自己的会话后，仍无法 GET 或支付第一位游客已存在的订单，均 HTTP 404；原订单拥有者可 GET，HTTP 200；模拟网关调用次数为 0。
+- 会话 Cookie 为 Secure、HttpOnly、SameSite=Strict；初始化响应含 no-store；没有 Access-Control-Allow-Origin: *。
+
+上述证据支持接口用途被误判，但不能证明 ASV 规则已撤销，也不能排除未检查的其他漏洞。应要求 ASV 指出具体被认为受保护的资源、未授权操作和复现步骤，而不是仅依据 URL 可直接访问作结论。
+
+检查的服务端源码与线上部署 SHA256 相同：
+app.mjs: 676e75e9b77204f44665e8569ce2ff6d72f0bb476357946355ee7f4a389ddfcd
+server.mjs: 75f3fae33be13fadf663600e01de475754f5f133db9ceb533f7c3694f2775545
+线上位置：/opt/dannyarvex-orders/current/src/app.mjs 与 /opt/dannyarvex-orders/current/src/server.mjs。
+
+3. 本次修改、命令与备份
+
+本次没有更改线上 Nginx、SSH、防火墙、DNS、MX 或支付配置，没有重启服务。剩余 FAIL 不应通过重命名接口、只对扫描器阻断、隐藏源站或强制游客登录来消除。
+新增本地权限回归测试：E:\web\web19\server\test\app.test.mjs。
+新增本次复核文件和英文申诉信：E:\web\web19\docs\asv-review-2026-10-09.txt 与 E:\web\web19\docs\asv-dispute-2026-10-09.txt。
+验证命令：npm --prefix server test；npm --prefix server run build。17 项测试全部通过，服务端语法检查通过。
+本次没有服务器配置修改，因此无新增服务器配置备份；没有覆盖之前的商品调价修改。
+
+前次修复的路径与备份目录已复核仍存在，目录权限 0700：
+- Nginx: /etc/nginx/conf.d/dannyarvex.com.conf；前次备份 /root/dannyarvex-backups/asv-20260930/site-before.conf 和 /root/dannyarvex-backups/strict-csp-20260930/site-before.conf。
+- SSH: /etc/ssh/sshd_config.asv 与 /etc/systemd/system/sshd.service.d/99-asv-openssh.conf；前次备份目录 /root/dannyarvex-backups/ssh-20260930/。
+- TCP timestamps: /etc/sysctl.d/99-asv-timestamps.conf，当前运行值为 0。
+这不是本次重新执行上述升级的记录。没有读取、输出或复制私钥内容。
+
+4. 服务器只读侦察及公网验证
+
+操作环境：阿里云 Linux 3.2104 U13.3，内核 5.10.134-19.8.al8.x86_64。
+实际 Nginx 是系统 RPM nginx-1.30.4-1.el8.ngx.x86_64，运行 /usr/sbin/nginx。nginx -t 成功。Nginx、支付服务、sshd 均 active。
+真实 sshd 进程运行 /opt/openssh/10.5p1/sbin/sshd，外部收到 SSH-2.0-OpenSSH_10.5。
+SSH 22 按商户之前明确要求保留；配置为公钥登录，禁用密码/交互认证、代理/端口/X11 转发，配置仅允许所列现代 KEX/cipher/MAC。不把这些措施称为 MFA，也不把报告已发现的 SSH 声明为不在范围。
+本机 firewalld public 区允许 http/https/ssh，未列额外应用端口。实际 nft 规则已收集；iptables 的 INPUT ACCEPT 不代表 nft/firewalld 不生效。
+ss -lntp 显示 3000、4000、4100、4200、4300、5432 只绑定 127.0.0.1；这是本机监听证据，不等于所有公网端口已被独立证明关闭。此实例还运行其他网站，不在本次改动中修改其他应用。
+支付环境文件 /etc/dannyarvex/payments.env 为 0600 root:root；订单目录 /var/lib/dannyarvex-payments 为 0700 服务用户。
+
+DNS 公网查询：scan A=47.252.86.84；无 scan AAAA。主域名和 www 的 A/AAAA 为 Cloudflare 边缘地址，不能据此称源站 IPv6 指向另一服务器。主域名三条 Cloudflare Email Routing MX 均保留。
+scan HTTP 301 到同名 HTTPS；scan HTTPS 200；主域名 HTTPS 200；www HTTP/HTTPS 301 到主域名并保留路径。
+Windows 外部网络 TLS 指定版本握手：1.0/1.1 收到远端 protocol-version 拒绝；1.2/1.3 成功，证书校验成功，证书包含主域名、scan、www，过期日为 2026-12-02。
+HSTS 与严格 CSP 存在；支付页只允许所需的官方支付主机。
+外部 scan /checkout 和 /api/health HTTP 200；/member.php、/newreply.php、/editpost.php HTTP 410；/.env 和 /.git/config HTTP 403；/server/src/server.mjs HTTP 404。
+未提交真实银行卡，也没有发起真实扣款。
+
+验证限制：当前 Windows 网络的纯 TCP connect 探测在未监听的多个端口也返回连接建立，与源站监听/防火墙证据不一致，可能存在网络中间层干扰，不能据此把这些端口判为实际公开服务或判为 closed/filtered。22/80/443 有 SSH/HTTP/TLS 应用层响应确认。没有可用的本地 Nmap；第三方扫描 API 要求额外密钥，未取得扫描结果。完整公网端口关闭性应由负责扫描的人从其真实外部网络独立确认，例如运行 nmap -Pn -sV -p 22,80,443,3000,3389,4300,5432 47.252.86.84。未将服务器本机测试冒充公网验证。
+云控制台的多安全组、负载均衡和其他旧源站清单未获得访问，未断言它们不存在。
+
+5. 支付脚本、范围及平台未完成事项
+
+SRI 提示为 PASS，不能说它导致这次 FAIL。Accept.js 和其动态加载的 AcceptCore.js 参与付款信息令牌化；不能声明这些脚本不涉及持卡人数据，也不能选择 Removed/Disabled。官网要求从官方服务器加载脚本，没有据此伪造已满足 SRI 的结论。
+当前支付相关脚本清单：js/utils/storage.js、https://js.authorize.net/v1/Accept.js、其动态依赖 AcceptCore.js、js/pages/checkout.js。Cloudflare 主域名还观察到官方 email-decode.min.js 邮箱显示脚本；DNS-only scan 页面没有该边缘注入。网关脚本负责浏览器直接向支付方令牌化，网站服务端只接收 opaque token 并通过实际交易响应/详情确认支付。
+当前已具备 Git 变更记录、源码与部署哈希核对、CSP 和权限测试，可作为变更控制证据。没有声称已建立持续自动篡改监控或已获其他 PCI 条款合规批准。负责方应另行确认商户适用的脚本授权、完整性和篡改检测控制。
+
+应交给负责扫描的人：
+1) 对唯一 FAIL 提交 False Positive / Vulnerability Dispute，将对应英文申诉信及脱敏复核证据转交 SAINT ASV 人员，要求提供具体越权复现或接受误报。
+2) 核实 Remote Access、Embedded External Code、Payment Page Scripts 三项 Special Note 的声明是否提交并被接受。按实际保留情况选择业务需要/安全实施，不写已删除。
+3) 核实扫描范围。scan 是真实支付网站的源站入口；主域名依然是生产支付入口，不能仅因 Cloudflare 代理而虚假排除；www 已规范 301 跳转；MX 是第三方邮件路由，要求 ASV 按实际职责确认范围，不删除记录。
+4) 本次打开平台链接显示未登录页面。商户随后明确要求不登录，由另一位负责人处理；因此未检查登录后按钮、权限或已有声明状态，未提交任何申诉、签署声明或发送邮件。
+5) 若该负责人没有声明/申诉入口，应向 PCI 平台或收单机构支持请求处理并转交 ASV，完成 Scope、Special Notes、Dispute、Final Approval，然后下载最终 AoSC。
+
+当前报告仍有 1 FAIL，尚无误报接受决定或获批通过 AoSC。先完成这条的审核，避免在同一规则未裁定时只重复扫描。不得宣称 PCI 已通过或保证重新扫描通过。

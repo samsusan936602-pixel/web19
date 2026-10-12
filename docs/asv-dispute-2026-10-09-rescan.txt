@@ -1,0 +1,34 @@
+Subject: Request for ASV manual adjudication after October 9 rescan - scan.dannyarvex.com
+
+Dear PCI Support / SAINT ASV Team,
+
+Our new report identifies an actual scan completed on October 9, 2026, using SAINT 11.0.41. It still lists exactly one PCI FAIL:
+
+Target: scan.dannyarvex.com, TCP/443
+Finding: Possible direct URL access to protected page
+URL: /api/payments/config
+CVSS: 6.5
+
+Please assign this finding to an ASV reviewer for manual adjudication and provide a ticket number and a written determination. If an earlier dispute exists, please associate this new report with that ticket and state whether the dispute is pending, accepted or rejected. The latest report does not show an accepted false-positive determination for this finding.
+
+This endpoint is intentionally public initialization for guest checkout. The previously reviewed implementation returns only apiLoginId and clientKey; their values are omitted here. It does not expose a Transaction Key, Webhook Signature Key, customer records, order records, or administrative operations. Authorize.net documents the API Login ID and Public Client Key in its Accept.js browser authentication object:
+https://developer.authorize.net/api/reference/features/acceptjs.html
+
+Our prior sanitized technical review includes:
+- Session ownership enforcement on private order read and payment operations.
+- An isolated test showing that a second guest with its own bootstrap session cannot read or pay the first guest's existing order, even when the order URL is known.
+- External rejection of unauthenticated order access, foreign-Origin order requests and unsigned payment callbacks.
+- Secure, HttpOnly, SameSite=Strict cookies, no-store responses and no wildcard CORS.
+
+If the finding is rejected as a false positive, please identify the actual protected resource, the unauthorized action and the precise reproduction steps. We will then address any demonstrated access-control defect. Please distinguish intentionally public checkout initialization from unauthorized access to protected customer or administrative resources.
+
+If the dispute is accepted, please record that decision under Exceptions/False Positives in the report and explain the required revalidation and Final Approval steps. Please also confirm the status of Scope Validation and the three Special Notes: SSH remote access, external embedded code and payment-page scripts. The separate SRI observation remains marked PASS in the new CSV and is not the listed PCI FAIL.
+
+Once the findings and required declarations have been approved, please make the final approved AoSC available. We are not claiming that the current FAIL report is a passing result.
+
+Kind regards,
+DANNY ARVEX LLC
+
+Submission notes for the scan owner:
+Reference the original October 9 report already in the PCI portal. Attach the sanitized technical review if needed. Do not attach credential values, private keys, card data, customer records or identity documents.
+This draft has not been sent or submitted.

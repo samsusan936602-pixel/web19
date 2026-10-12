@@ -17,6 +17,20 @@ const Storage = {
     this._updateCartBadge();
   },
 
+  syncCatalogPrices(products) {
+    const prices = new Map(products.filter(p => Number.isFinite(p.price) && p.price > 0).map(p => [p.id, p.price]));
+    const cart = this.getCart();
+    let changed = false;
+    for (const item of cart.items) {
+      if (prices.has(item.productId) && item.price !== prices.get(item.productId)) {
+        item.price = prices.get(item.productId);
+        changed = true;
+      }
+    }
+    if (changed) this.setCart(cart);
+    return changed;
+  },
+
   addToCart(product, quantity = 1, variants = {}) {
     variants = Object.assign(Object.fromEntries((product.variants || []).map(v => [v.name, v.options[0]])), variants);
     const cart = this.getCart();

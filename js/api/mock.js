@@ -5,8 +5,13 @@
 
 (async function loadProductData() {
   try {
-    const res = await fetch('/data/products.json');
+    const res = await fetch('/data/products.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('Product catalogue unavailable');
     window.LensVaultProducts = await res.json();
+    if (Storage.syncCatalogPrices(window.LensVaultProducts)) {
+      if (typeof renderCartPage === 'function') renderCartPage();
+      if (typeof renderCartDrawer === 'function') renderCartDrawer();
+    }
   } catch {
     window.LensVaultProducts = [];
   }

@@ -45,6 +45,27 @@ test('server refuses PAN fields and foreign Origin without calling gateway',asyn
  assert.equal((await fetch(f.base+'/api/payments/orders',{method:'POST',headers:{Origin:'https://evil.example'},body:'{}'})).status,403);
  assert.equal(charges,0);
 });
+
+test('public checkout bootstrap does not grant another guest access to an existing order',async t=>{
+ let gatewayCalls=0;
+ const f=await fixture(t,async()=>{gatewayCalls++;return {};});
+ const bootstrap=await fetch(f.base+'/api/payments/config');
+ assert.equal(bootstrap.status,200);
+ assert.deepEqual(Object.keys(await bootstrap.json()).sort(),['apiLoginId','clientKey']);
+ assert.equal(bootstrap.headers.get('cache-control'),'no-store');
+ assert.equal(bootstrap.headers.get('access-control-allow-origin'),null);
+ const issuedCookie=bootstrap.headers.get('set-cookie');
+ assert.match(issuedCookie,/; Secure;/);
+ assert.match(issuedCookie,/; HttpOnly;/);
+ assert.match(issuedCookie,/; SameSite=Strict;/);
+ const secondGuest=issuedCookie.split(';')[0];
+ const orderPath='/api/payments/orders/'+f.order.id;
+ assert.equal((await fetch(f.base+orderPath)).status,404);
+ assert.equal((await fetch(f.base+orderPath,{headers:{Cookie:secondGuest}})).status,404);
+ assert.equal((await fetch(f.base+orderPath+'/pay',{method:'POST',headers:{Cookie:secondGuest,Origin:f.env.SITE_URL,'Content-Type':'application/json'},body:JSON.stringify({opaqueData:{dataDescriptor:'COMMON.ACCEPT.INAPP.PAYMENT',dataValue:'isolated-test-only'}})})).status,404);
+ assert.equal((await f.request(orderPath)).status,200);
+ assert.equal(gatewayCalls,0);
+});
 test('declined, error and review responses never confirm an order',async t=>{
  for(const [code,expected] of [['2','declined'],['3','error'],['4','heldForReview']]) {
   await t.test(expected,async t=>{
